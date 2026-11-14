@@ -1,168 +1,165 @@
 <template>
-  <DataTable ref="notebookTable" :value="notebookList" :paginator="true" class="p-datatable-customers" :rows="10"
-             dataKey="NoteId" :rowHover="true"
-             :loading="loading"
-             paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown"
-             :rowsPerPageOptions="[10,25,50]"
-             currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries">
+  <div class="page">
+    <header class="page-head">
+      <div class="page-head-main">
+        <span class="eyebrow">WORKBENCH · TASKS</span>
+        <h1 class="page-title">我的待办</h1>
+        <p class="page-desc">按时间、优先级与状态跟踪任务进度，保持工作节奏清晰可控。</p>
+      </div>
+      <div class="page-actions">
+        <Button label="添加待办" icon="pi pi-plus" @click="addNotebookDialog"/>
+        <Button label="导出" icon="pi pi-download" class="p-button-secondary" @click="exportCSV($event)"/>
+      </div>
+    </header>
 
-    <template #header>
-      <div class="header-container">
-        <div style="float:left">我的待办列表</div>
-        <div style="float:right">
-          <Button type="button" class="p-button-secondary" @click="addNotebookDialog">添加待办</Button>&nbsp;
-          <span class="p-input-icon-left">
-              <i class="pi pi-search"/>
-              <Dropdown v-model="currentQueryObject" :options="queryOptions" optionLabel="name"
-                        :placeholder="currentQueryObject.code" @change="changeQuery"/>
-            </span>&nbsp;
-          <Button label="导出" icon="pi pi-upload" class="p-button-secondary" @click="exportCSV($event)"/>&nbsp;
+    <section class="panel table-panel">
+      <div class="table-toolbar">
+        <div class="toolbar-left">
+          <span class="panel-title">待办列表</span>
+          <span class="count-pill">{{ notebookList ? notebookList.length : 0 }}</span>
+        </div>
+        <div class="toolbar-right">
+          <span class="toolbar-label">筛选</span>
+          <Dropdown v-model="currentQueryObject" :options="queryOptions" optionLabel="name"
+                    :placeholder="currentQueryObject.code" @change="changeQuery"/>
         </div>
       </div>
-    </template>
-    <template #empty>
-      无数据
-    </template>
-    <template #loading>
-      正在加载数据，请稍等...
-    </template>
 
-    <Column header="任务时间" field="NoteTime" :sortable="true" sortField="NoteTime">
-      <template #body="noteData">
-        <span class="image-text">{{ this.selfFormat.formatDate(noteData.data.NoteTime) }}</span>
-      </template>
-    </Column>
-    <Column field="Content" header="内容" :sortable="true" sortField="Content">
-      <template #body="notebookInfo">
-        <span
-            :title="notebookInfo.data.Content">{{ notebookInfo.data.Content && notebookInfo.data.Content.length > 40 ? notebookInfo.data.Content.substring(0, 40) + " ..." : notebookInfo.data.Content }}</span>
-      </template>
-    </Column>
-    <Column field="Level" header="级别" :sortable="true" sortField="Level">
-      <template #body="noteData">
-          <span style="background-color: #5d0c28; color: white; font-size: 21px"
-                v-if="noteData.data.Level === 'H'">高</span>
-        <span style="background-color: #8a6a19; color: white; font-size: 21px"
-              v-if="noteData.data.Level === 'M'">中</span>
-        <span style="background-color: #0b7ad1; color: white; font-size: 21px"
-              v-if="noteData.data.Level === 'L'">低</span>
-      </template>
-    </Column>
-    <Column field="Status" header="状态" :sortable="true" sortField="Status">
-      <template #body="noteData">
-        <span style="background-color: #8f5902; color: white; font-size: 19px"
-              v-if="noteData.data.Status === 'NEW'">未启动</span>
-        <span style="background-color: #026da7; color: white; font-size: 19px"
-              v-if="noteData.data.Status === 'DOING'">进行中</span>
-        <span style="background-color: #4caf50; color: white; font-size: 19px"
-              v-if="noteData.data.Status === 'CLOSED'">已完成</span>
-      </template>
-    </Column>
-    <Column field="FinishTime" header="计划完成时间" :sortable="true" sortField="FinishTime">
-      <template #body="noteData">
-          <span style="background-color: #5d0c28; color: white; font-size: 17px"
-                v-if="!this.compareTodayTime(noteData.data.FinishTime, noteData.data.Status)">
-                {{ this.selfFormat.formatDate(noteData.data.FinishTime) }}
-          </span>
-        <span class="image-text" v-if="this.compareTodayTime(noteData.data.FinishTime, noteData.data.Status)">
-            {{ this.selfFormat.formatDate(noteData.data.FinishTime) }}
-          </span>
-      </template>
-    </Column>
-    <Column field="Owner" header="责任人" :sortable="true" sortField="Owner"/>
-    <Column field="RealFinishTime" header="实际完成时间" :sortable="true" sortField="RealFinishTime">
-      <template #body="noteData">
-        <span class="image-text">{{ noteData.data.Status === 'CLOSED' ? this.selfFormat.formatDate(noteData.data.RealFinishTime) : "" }}</span>
-      </template>
-    </Column>
-    <Column header="操作" headerStyle="width: 8rem; text-align: center"
-            bodyStyle="text-align: center; overflow: visible">
-      <template #body="notebookInfo">
-        <Button type="button" icon="pi pi-pencil" class="p-button-secondary" title="修改"
-                @click="openUpdateNotebookDialog(notebookInfo)"></Button>&nbsp;&nbsp;
-        <Button type="button" icon="pi pi-trash" class="p-button-danger" title="删除"
-                @click="openDeleteNotebookDialog(notebookInfo)"></Button>
-      </template>
-    </Column>
-  </DataTable>
+      <DataTable ref="notebookTable" :value="notebookList" :paginator="true" :rows="10"
+                 dataKey="NoteId" :rowHover="true"
+                 :loading="loading"
+                 paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown"
+                 :rowsPerPageOptions="[10,25,50]"
+                 currentPageReportTemplate="第 {first}–{last} 条 / 共 {totalRecords} 条">
+        <template #empty>
+          无数据
+        </template>
+        <template #loading>
+          正在加载数据，请稍等...
+        </template>
 
-  <Dialog v-model:visible="isNewNotebookDialogOpen" :style="{width: '350px'}" header="待办信息" :modal="true"
-          class="p-fluid">
-    <div class="p-field">
-      <label for="Description">待办内容:</label>
-      <Textarea id="Description" v-model.trim="notebookInfo.Content" rows="10" cols="60"
-                :class="{'p-invalid': submitted && !notebookInfo.Content}"/>
-      <small class="p-invalid" v-if="submitted && !notebookInfo.Content">**待办内容必须填写**</small>
-    </div>
-    <br>
-    <div class="p-field">
-      <label class="p-mb-3">优先级:</label>
-      <div class="p-formgrid p-grid">
-        <div class="p-field-radiobutton p-col-6">
-          <RadioButton id="category1" name="category" value="H" v-model="notebookInfo.Level"
-                       :class="{'p-invalid': submitted && !notebookInfo.Level}"/>
-          <label for="category1">高</label>&nbsp;&nbsp;&nbsp;&nbsp;
-          <RadioButton id="category2" name="category" value="M" v-model="notebookInfo.Level"
-                       :class="{'p-invalid': submitted && !notebookInfo.Level}"/>
-          <label for="category2">中</label>&nbsp;&nbsp;&nbsp;&nbsp;
-          <RadioButton id="category3" name="category" value="L" v-model="notebookInfo.Level"
-                       :class="{'p-invalid': submitted && !notebookInfo.Level}"/>
-          <label for="category3">低</label>
-        </div>
-        <small class="p-invalid" v-if="submitted && !notebookInfo.Level">**优先级必须填写**</small>
+        <Column header="任务时间" field="NoteTime" :sortable="true" sortField="NoteTime">
+          <template #body="noteData">
+            <span class="mono">{{ this.selfFormat.formatDate(noteData.data.NoteTime) }}</span>
+          </template>
+        </Column>
+        <Column field="Content" header="内容" :sortable="true" sortField="Content">
+          <template #body="notebookInfo">
+            <span :title="notebookInfo.data.Content">{{ notebookInfo.data.Content && notebookInfo.data.Content.length > 40 ? notebookInfo.data.Content.substring(0, 40) + " ..." : notebookInfo.data.Content }}</span>
+          </template>
+        </Column>
+        <Column field="Level" header="级别" :sortable="true" sortField="Level">
+          <template #body="noteData">
+            <span class="badge badge-danger" v-if="noteData.data.Level === 'H'">高</span>
+            <span class="badge badge-warn" v-if="noteData.data.Level === 'M'">中</span>
+            <span class="badge badge-cyan" v-if="noteData.data.Level === 'L'">低</span>
+          </template>
+        </Column>
+        <Column field="Status" header="状态" :sortable="true" sortField="Status">
+          <template #body="noteData">
+            <span class="badge badge-warn" v-if="noteData.data.Status === 'NEW'">未启动</span>
+            <span class="badge badge-cyan" v-if="noteData.data.Status === 'DOING'">进行中</span>
+            <span class="badge badge-ok" v-if="noteData.data.Status === 'CLOSED'">已完成</span>
+          </template>
+        </Column>
+        <Column field="FinishTime" header="计划完成时间" :sortable="true" sortField="FinishTime">
+          <template #body="noteData">
+            <span class="mono text-danger" v-if="!this.compareTodayTime(noteData.data.FinishTime, noteData.data.Status)">
+              {{ this.selfFormat.formatDate(noteData.data.FinishTime) }}
+            </span>
+            <span class="mono" v-if="this.compareTodayTime(noteData.data.FinishTime, noteData.data.Status)">
+              {{ this.selfFormat.formatDate(noteData.data.FinishTime) }}
+            </span>
+          </template>
+        </Column>
+        <Column field="Owner" header="责任人" :sortable="true" sortField="Owner"/>
+        <Column field="RealFinishTime" header="实际完成时间" :sortable="true" sortField="RealFinishTime">
+          <template #body="noteData">
+            <span class="mono">{{ noteData.data.Status === 'CLOSED' ? this.selfFormat.formatDate(noteData.data.RealFinishTime) : "" }}</span>
+          </template>
+        </Column>
+        <Column header="操作" headerStyle="width: 8rem; text-align: center" bodyStyle="text-align: center; overflow: visible">
+          <template #body="notebookInfo">
+            <Button type="button" icon="pi pi-pencil" class="p-button-secondary p-button-sm" title="修改"
+                    @click="openUpdateNotebookDialog(notebookInfo)"/>
+            <Button type="button" icon="pi pi-trash" class="p-button-danger p-button-sm" title="删除"
+                    @click="openDeleteNotebookDialog(notebookInfo)"/>
+          </template>
+        </Column>
+      </DataTable>
+    </section>
+
+    <Dialog v-model:visible="isNewNotebookDialogOpen" :style="{width: '560px'}" header="待办信息" :modal="true"
+            class="p-fluid">
+      <div class="p-field">
+        <label for="Description">待办内容:</label>
+        <Textarea id="Description" v-model.trim="notebookInfo.Content" rows="6" cols="60"
+                  :class="{'p-invalid': submitted && !notebookInfo.Content}"/>
+        <small class="p-invalid" v-if="submitted && !notebookInfo.Content">**待办内容必须填写**</small>
       </div>
-    </div>
-    <br>
-    <div class="p-field">
-      <label for="NoteId">计划完成时间: </label>
-      <Calendar id="NoteId" v-model="notebookInfo.FinishTime" dateFormat="yymmdd"
-                :class="{'p-invalid': submitted && !notebookInfo.FinishTime}"/>
-      <small class="p-invalid" v-if="submitted && !notebookInfo.FinishTime">**计划完成时间必须填写**</small>
-    </div>
-    <br>
-
-    <div class="p-field">
-      <label for="Owner">责任人:</label>
-      <InputText id="Owner" v-model.trim="notebookInfo.Owner"/>
-    </div>
-    <br>
-
-    <div class="p-field" v-if="!isAddOperation">
-      <label class="p-mb-3">当前状态:</label>
-      <div class="p-formgrid p-grid">
-        <div class="p-field-radiobutton p-col-6">
-          <RadioButton id="todoStatus1" name="todoStatus" value="NEW" v-model="notebookInfo.Status"
-                       :class="{'p-invalid': submitted && !notebookInfo.Status}"/>
-          <label for="todoStatus1">未启动</label>&nbsp;&nbsp;&nbsp;&nbsp;
-          <RadioButton id="todoStatus2" name="todoStatus" value="DOING" v-model="notebookInfo.Status"
-                       :class="{'p-invalid': submitted && !notebookInfo.Status}"/>
-          <label for="todoStatus2">进行中</label>&nbsp;&nbsp;&nbsp;&nbsp;
-          <RadioButton id="todoStatus3" name="todoStatus" value="CLOSED" v-model="notebookInfo.Status"
-                       :class="{'p-invalid': submitted && !notebookInfo.Status}"/>
-          <label for="todoStatus3">已完成</label>
+      <div class="p-field">
+        <label class="p-mb-3">优先级:</label>
+        <div class="p-formgrid p-grid">
+          <div class="p-field-radiobutton p-col-6">
+            <RadioButton id="category1" name="category" value="H" v-model="notebookInfo.Level"
+                         :class="{'p-invalid': submitted && !notebookInfo.Level}"/>
+            <label for="category1">高</label>
+            <RadioButton id="category2" name="category" value="M" v-model="notebookInfo.Level"
+                         :class="{'p-invalid': submitted && !notebookInfo.Level}"/>
+            <label for="category2">中</label>
+            <RadioButton id="category3" name="category" value="L" v-model="notebookInfo.Level"
+                         :class="{'p-invalid': submitted && !notebookInfo.Level}"/>
+            <label for="category3">低</label>
+          </div>
+          <small class="p-invalid" v-if="submitted && !notebookInfo.Level">**优先级必须填写**</small>
         </div>
-        <small class="p-invalid" v-if="submitted && !notebookInfo.Level">**优先级必须填写**</small>
       </div>
-    </div>
-    <br>
-    <template #footer>
-      <Button label="取消" icon="pi pi-times" class="p-button-text" @click="hideDialog"/>
-      <Button label="保存" icon="pi pi-check" class="p-button-text" @click="saveNotebook"/>
-    </template>
-  </Dialog>
+      <div class="p-field">
+        <label for="NoteId">计划完成时间: </label>
+        <Calendar id="NoteId" v-model="notebookInfo.FinishTime" dateFormat="yy-mm-dd" showIcon
+                  :class="{'p-invalid': submitted && !notebookInfo.FinishTime}"/>
+        <small class="p-invalid" v-if="submitted && !notebookInfo.FinishTime">**计划完成时间必须填写**</small>
+      </div>
+      <div class="p-field">
+        <label for="Owner">责任人:</label>
+        <InputText id="Owner" v-model.trim="notebookInfo.Owner"/>
+      </div>
+      <div class="p-field" v-if="!isAddOperation">
+        <label class="p-mb-3">当前状态:</label>
+        <div class="p-formgrid p-grid">
+          <div class="p-field-radiobutton p-col-6">
+            <RadioButton id="todoStatus1" name="todoStatus" value="NEW" v-model="notebookInfo.Status"
+                         :class="{'p-invalid': submitted && !notebookInfo.Status}"/>
+            <label for="todoStatus1">未启动</label>
+            <RadioButton id="todoStatus2" name="todoStatus" value="DOING" v-model="notebookInfo.Status"
+                         :class="{'p-invalid': submitted && !notebookInfo.Status}"/>
+            <label for="todoStatus2">进行中</label>
+            <RadioButton id="todoStatus3" name="todoStatus" value="CLOSED" v-model="notebookInfo.Status"
+                         :class="{'p-invalid': submitted && !notebookInfo.Status}"/>
+            <label for="todoStatus3">已完成</label>
+          </div>
+          <small class="p-invalid" v-if="submitted && !notebookInfo.Level">**优先级必须填写**</small>
+        </div>
+      </div>
+      <template #footer>
+        <Button label="取消" icon="pi pi-times" class="p-button-text" @click="hideDialog"/>
+        <Button label="保存" icon="pi pi-check" @click="saveNotebook"/>
+      </template>
+    </Dialog>
 
-  <Dialog v-model:visible="isDeleteNotebookDialogOpen" :style="{width: '350px'}" header="确认" :modal="true">
-    <div class="confirmation-content">
-      <i class="pi pi-exclamation-triangle p-mr-3" style="font-size: 2rem"/>
-      <span v-if="notebookInfo">你确认要删除吗?</span>
-    </div>
-    <template #footer>
-      <Button label="否" icon="pi pi-times" class="p-button-text" @click="isDeleteNotebookDialogOpen = false"/>
-      <Button label="是" icon="pi pi-check" class="p-button-text" @click="deleteNotebook"/>
-    </template>
-  </Dialog>
+    <Dialog v-model:visible="isDeleteNotebookDialogOpen" :style="{width: '420px'}" header="确认" :modal="true">
+      <div class="confirmation-content">
+        <i class="pi pi-exclamation-triangle p-mr-3" style="font-size: 2rem"/>
+        <span v-if="notebookInfo">你确认要删除吗?</span>
+      </div>
+      <template #footer>
+        <Button label="否" icon="pi pi-times" class="p-button-text" @click="isDeleteNotebookDialogOpen = false"/>
+        <Button label="是" icon="pi pi-check" class="p-button-danger" @click="deleteNotebook"/>
+      </template>
+    </Dialog>
 
-  <Dialog v-model:visible="tipDisplay" header="事务跟踪提示">{{ tipMessage }}</Dialog>
+    <Dialog v-model:visible="tipDisplay" header="事务跟踪提示">{{ tipMessage }}</Dialog>
+  </div>
 </template>
 
 <script>
