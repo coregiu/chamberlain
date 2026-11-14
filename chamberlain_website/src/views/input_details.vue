@@ -109,7 +109,7 @@
             <RadioButton id="category1" name="category" value="salary" v-model="inputInfo.Type"/>
             <label for="category1">工资</label>
             <RadioButton id="category2" name="category" value="award" v-model="inputInfo.Type"/>
-            <label for="category2">资金</label>
+            <label for="category2">奖金</label>
             <RadioButton id="category3" name="category" value="dividends" v-model="inputInfo.Type"/>
             <label for="category3">分红</label>
             <RadioButton id="category4" name="category" value="other" v-model="inputInfo.Type"/>
@@ -322,7 +322,7 @@ export default {
     },
 
     typeLabel(type) {
-      let labels = {"salary": "工资", "award": "资金", "dividends": "分红", "other": "其他"}
+      let labels = {"salary": "工资", "award": "奖金", "dividends": "分红", "other": "其他"}
       return labels[type] || type
     },
 

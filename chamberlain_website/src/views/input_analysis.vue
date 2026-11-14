@@ -16,13 +16,18 @@
 
     <div class="analysis-grid">
       <section class="panel chart-panel">
-        <div class="panel-head">
+        <div class="panel-head composition-head">
           <div>
             <span class="eyebrow">ANNUAL MIX</span>
             <h2>年度收入构成</h2>
           </div>
-          <div class="panel-meta">
-            <span class="panel-total">¥ {{ formatTotal(currentYearTotalInput) }}</span>
+          <div class="composition-totals">
+            <span class="composition-figure">
+              <span>总收入</span><b>¥ {{ formatTotal(currentYearTotalInput) }}</b>
+            </span>
+            <span class="composition-figure">
+              <span>税后收入</span><b>¥ {{ formatTotal(currentYearActualInput) }}</b>
+            </span>
           </div>
         </div>
         <div class="chart-stage">
@@ -75,6 +80,7 @@ export default {
       yearMonthStatisticsData: {},
       yearTypeStatisticsData: {},
       currentYearTotalInput: 0.0,
+      currentYearActualInput: 0.0,
       pieOptions: {
         responsive: true,
         maintainAspectRatio: false,
@@ -145,6 +151,7 @@ export default {
             ticks: {color: "#7d93aa", font: {family: CHART_FONT, size: 10}}
           },
           y: {
+            beginAtZero: true,
             grid: {color: "rgba(125, 211, 252, 0.08)"},
             ticks: {color: "#7d93aa", font: {family: CHART_FONT, size: 10}}
           }
@@ -223,13 +230,16 @@ export default {
         let labels = []
         let displayData = []
         let sumInput = 0.0
+        let sumActual = 0.0
         queryData.forEach(function (aTypeData) {
           labels.push(aTypeData.Type)
           displayData.push(aTypeData.AllInput)
-          sumInput += aTypeData.AllInput
+          sumInput += Number(aTypeData.AllInput) || 0
+          sumActual += Number(aTypeData.Actual) || 0
         })
 
         this.currentYearTotalInput = sumInput
+        this.currentYearActualInput = sumActual
 
         this.yearTypeStatisticsData = {
           "labels": labels, "datasets": [{
@@ -329,8 +339,10 @@ export default {
 }
 
 .chart-stage :deep(.p-chart) {
-  position: absolute;
-  inset: 12px 16px 16px;
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .chart-stage :deep(canvas) {
@@ -338,10 +350,35 @@ export default {
   height: 100% !important;
 }
 
-.panel-total {
+.composition-head {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.composition-totals {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.composition-figure {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.composition-figure > span {
+  color: var(--dim);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.composition-figure > b {
   color: #eafaff;
   font-family: var(--mono);
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
@@ -362,6 +399,12 @@ export default {
 }
 
 @media (max-width: 560px) {
+  .composition-totals {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
   .chart-stage,
   .chart-wide .chart-stage {
     height: 260px;
@@ -369,7 +412,7 @@ export default {
   }
 
   .chart-stage :deep(.p-chart) {
-    inset: 8px 10px 10px;
+    inset: auto !important;
   }
 }
 </style>
