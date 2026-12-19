@@ -4,7 +4,6 @@
       <div class="page-head-main">
         <span class="eyebrow">SYSTEM · AUDIT</span>
         <h1 class="page-title">操作日志</h1>
-        <p class="page-desc">追踪系统内的登录、变更与删除操作，支持按操作人与功能检索。</p>
       </div>
       <div class="page-actions">
         <Button label="批量删除" icon="pi pi-trash" class="p-button-danger" @click="openDeleteSyslogDialog"/>

@@ -4,7 +4,6 @@
       <div class="page-head-main">
         <span class="eyebrow">WORKBENCH · NOTES</span>
         <h1 class="page-title">工作便笺</h1>
-        <p class="page-desc">以文档树组织知识片段，编辑框失去焦点后自动保存。</p>
       </div>
       <div class="page-actions">
         <Button label="展开" icon="pi pi-angle-double-down" class="p-button-text p-button-sm" @click="expandAll"/>

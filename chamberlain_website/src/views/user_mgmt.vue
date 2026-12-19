@@ -4,7 +4,6 @@
       <div class="page-head-main">
         <span class="eyebrow">SYSTEM · USERS</span>
         <h1 class="page-title">用户管理</h1>
-        <p class="page-desc">维护系统账号、角色与登录密码，控制访问权限边界。</p>
       </div>
       <div class="page-actions">
         <Button label="添加用户" icon="pi pi-user-plus" @click="addUserDialog"/>

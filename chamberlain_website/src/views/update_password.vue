@@ -4,7 +4,6 @@
       <div class="page-head-main">
         <span class="eyebrow">ACCOUNT · SECURITY</span>
         <h1 class="page-title">修改密码</h1>
-        <p class="page-desc">定期更新账号密码可以降低凭证泄露风险。修改成功后需要重新登录。</p>
       </div>
     </header>
 

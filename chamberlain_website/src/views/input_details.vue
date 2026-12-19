@@ -4,7 +4,6 @@
       <div class="page-head-main">
         <span class="eyebrow">FINANCE · LEDGER</span>
         <h1 class="page-title">收入明细</h1>
-        <p class="page-desc">记录每一笔收入、税额与基本工资，支持按年度检索与 CSV 批量导入。</p>
       </div>
       <div class="page-actions">
         <Button label="添加收入" icon="pi pi-plus" @click="addInputDialog"/>

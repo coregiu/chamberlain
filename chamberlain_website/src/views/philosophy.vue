@@ -4,7 +4,6 @@
       <div class="page-head-main">
         <span class="eyebrow">LIBRARY · PHILOSOPHY</span>
         <h1 class="page-title">人生哲学</h1>
-        <p class="page-desc">关于处世、选择与自我修养的长期笔记，以在线书库的形式整理。</p>
       </div>
       <div class="page-actions">
         <a class="p-button p-button-secondary" href="../books/philosophy/_build/html/index.html"

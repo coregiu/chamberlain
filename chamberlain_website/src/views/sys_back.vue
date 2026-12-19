@@ -4,7 +4,6 @@
       <div class="page-head-main">
         <span class="eyebrow">SYSTEM · OVERVIEW</span>
         <h1 class="page-title">系统统计</h1>
-        <p class="page-desc">服务器资源、网络与数据库运行状态的聚合视图。</p>
       </div>
       <div class="page-actions">
         <span class="status-pill status-ok"><span class="dot"></span>运行良好</span>

@@ -4,7 +4,6 @@
       <div class="page-head-main">
         <span class="eyebrow">WORKBENCH · TASKS</span>
         <h1 class="page-title">我的待办</h1>
-        <p class="page-desc">按时间、优先级与状态跟踪任务进度，保持工作节奏清晰可控。</p>
       </div>
       <div class="page-actions">
         <Button label="添加待办" icon="pi pi-plus" @click="addNotebookDialog"/>

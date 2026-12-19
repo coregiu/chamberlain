@@ -4,7 +4,6 @@
       <div class="page-head-main">
         <span class="eyebrow">FINANCE · ANALYTICS</span>
         <h1 class="page-title">收入分析</h1>
-        <p class="page-desc">从年度构成、月度变化与长期趋势三个维度观察收入结构。</p>
       </div>
       <div class="page-actions">
         <span class="toolbar-label">统计年度</span>

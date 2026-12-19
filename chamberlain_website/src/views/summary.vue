@@ -4,7 +4,6 @@
       <div class="page-head-main">
         <span class="eyebrow">LIBRARY · TECH NOTES</span>
         <h1 class="page-title">技术总结</h1>
-        <p class="page-desc">工程实践、系统设计与问题排查的经验沉淀，以在线书库的形式整理。</p>
       </div>
       <div class="page-actions">
         <a class="p-button p-button-secondary" href="../books/summary/_build/html/index.html"

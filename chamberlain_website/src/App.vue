@@ -10,7 +10,7 @@
           <img src="./assets/coregiu-mark.png" alt="COREGIU"/>
         </span>
         <span class="brand-copy">
-          <h1>CHAMBERLAIN <span>|| PERSONAL CONSOLE</span></h1>
+          <h1>CHAMBERLAIN <span></span></h1>
           <p>COREGIU · 记录 · 工作 · 财务</p>
         </span>
       </a>
