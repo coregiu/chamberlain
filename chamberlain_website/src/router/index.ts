@@ -15,6 +15,7 @@ import SysLog from "../views/sys_log.vue"
 import UserInfo from "../views/user_info.vue"
 import UpdatePassword from "../views/update_password.vue"
 import RefreshBlogs from "../views/summary.vue"
+import Photos from "../views/photos.vue"
 
 const routes: Array<any> = [
     {
@@ -29,6 +30,10 @@ const routes: Array<any> = [
         path: "/summary",
         name: "Summary",
         component: Summary,
+    },{
+        path: "/photos",
+        name: "Photos",
+        component: Photos,
     },
     {
         path: "/note_navigate",

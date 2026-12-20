@@ -47,6 +47,23 @@ func apiRoute(router *gin.Engine) {
 		blogsIndex.POST("", BlogsHandler())
 	}
 
+	booksIndex := router.Group("/books")
+	{
+		booksIndex.GET("/categories", GetBookCategoriesHandler())
+		booksIndex.GET("", GetBookListingHandler())
+		booksIndex.GET("/file", GetBookFileHandler())
+		booksIndex.HEAD("/file", GetBookFileHandler())
+	}
+
+	photosIndex := router.Group("/photos")
+	{
+		photosIndex.GET("", GetPhotoListingHandler())
+		photosIndex.GET("/file", GetPhotoFileHandler())
+		photosIndex.HEAD("/file", GetPhotoFileHandler())
+		photosIndex.GET("/thumbnail", GetPhotoThumbnailHandler())
+		photosIndex.HEAD("/thumbnail", GetPhotoThumbnailHandler())
+	}
+
 	syslogIndex := router.Group("/syslogs", AuthHandler())
 	{
 		syslogIndex.GET("", QuerySyslogHandler())

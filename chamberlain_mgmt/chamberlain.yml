@@ -1,3 +1,10 @@
+BookConfig:
+  RootPath: /mnt/d/Books
+  PhilosophyDir: 哲学
+  TechnologyDir: 技术
+PhotoConfig:
+  RootPath: /mnt/d/Photo
+  ThumbnailCacheDir: /tmp/chamberlain-photo-thumbnails
 LogConfig:
   Path: /var/chamberlain.log
   # DEBUG: 0 , INFO: 1, WARN: 2, ERROR: 3

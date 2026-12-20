@@ -94,10 +94,11 @@
     },
     methods: {
       async showMenu() {
+        const publicPaths = ["/login", "/photos", "/philosophy", "/summary"]
         let tokenValid = await this.$token.methods.checkChamberlainToken()
         if (!tokenValid) {
           this.$token.methods.clearChamberlainToken()
-          if (this.$route.path !== "/login") {
+          if (publicPaths.indexOf(this.$route.path) === -1) {
             this.$router.push("/login")
           }
         }

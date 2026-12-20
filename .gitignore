@@ -1,7 +1,7 @@
 .idea
 node_modules
 dist
-books
+/chamberlain_website/public/books
 server*.key
 server.pem
 package-lock.json

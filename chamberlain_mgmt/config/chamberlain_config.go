@@ -37,10 +37,21 @@ type (
 		BlogWorkPath     string
 		BlogRepositories *[]*BlogRepository
 		RedisConfig      *RedisConfig
+		BookConfig       *BookConfig
+		PhotoConfig      *PhotoConfig
 	}
 	LogConfig struct {
 		Path     string
 		LogLevel int `DEBUG:"0" INFO:"1" WARN:"2" ERROR:"3"`
+	}
+	BookConfig struct {
+		RootPath      string
+		PhilosophyDir string
+		TechnologyDir string
+	}
+	PhotoConfig struct {
+		RootPath          string
+		ThumbnailCacheDir string
 	}
 	DatabaseConfig struct {
 		Database string
@@ -79,8 +90,76 @@ func init() {
 		globalConfig.loadDefaultDbConfig()
 		globalConfig.loadDefaultBlogConfig()
 	}
+	globalConfig.ensureBookConfig()
+	globalConfig.ensurePhotoConfig()
+	globalConfig.ensureRedisConfig()
 	globalConfig.initDbSource()
 	globalConfig.initRedisSource()
+}
+
+const (
+	defaultBooksRoot         = "/mnt/d/Books"
+	defaultPhilosophyDir     = "哲学"
+	defaultTechnologyDir     = "技术"
+	defaultPhotosRoot        = "/mnt/d/Photo"
+	defaultThumbnailCacheDir = "/tmp/chamberlain-photo-thumbnails"
+)
+
+func (chamberlainConfig *ChamberlainConfig) loadDefaultBookConfig() {
+	chamberlainConfig.BookConfig = &BookConfig{
+		RootPath:      defaultBooksRoot,
+		PhilosophyDir: defaultPhilosophyDir,
+		TechnologyDir: defaultTechnologyDir,
+	}
+}
+
+func (chamberlainConfig *ChamberlainConfig) ensureRedisConfig() {
+	if chamberlainConfig.RedisConfig == nil {
+		chamberlainConfig.RedisConfig = &RedisConfig{
+			Host:     "cache",
+			Port:     6379,
+			Database: 0,
+		}
+		return
+	}
+	if strings.TrimSpace(chamberlainConfig.RedisConfig.Host) == "" {
+		chamberlainConfig.RedisConfig.Host = "cache"
+	}
+	if chamberlainConfig.RedisConfig.Port == 0 {
+		chamberlainConfig.RedisConfig.Port = 6379
+	}
+}
+
+func (chamberlainConfig *ChamberlainConfig) ensureBookConfig() {
+	if chamberlainConfig.BookConfig == nil {
+		chamberlainConfig.loadDefaultBookConfig()
+		return
+	}
+	if strings.TrimSpace(chamberlainConfig.BookConfig.RootPath) == "" {
+		chamberlainConfig.BookConfig.RootPath = defaultBooksRoot
+	}
+	if strings.TrimSpace(chamberlainConfig.BookConfig.PhilosophyDir) == "" {
+		chamberlainConfig.BookConfig.PhilosophyDir = defaultPhilosophyDir
+	}
+	if strings.TrimSpace(chamberlainConfig.BookConfig.TechnologyDir) == "" {
+		chamberlainConfig.BookConfig.TechnologyDir = defaultTechnologyDir
+	}
+}
+
+func (chamberlainConfig *ChamberlainConfig) ensurePhotoConfig() {
+	if chamberlainConfig.PhotoConfig == nil {
+		chamberlainConfig.PhotoConfig = &PhotoConfig{
+			RootPath:          defaultPhotosRoot,
+			ThumbnailCacheDir: defaultThumbnailCacheDir,
+		}
+		return
+	}
+	if strings.TrimSpace(chamberlainConfig.PhotoConfig.RootPath) == "" {
+		chamberlainConfig.PhotoConfig.RootPath = defaultPhotosRoot
+	}
+	if strings.TrimSpace(chamberlainConfig.PhotoConfig.ThumbnailCacheDir) == "" {
+		chamberlainConfig.PhotoConfig.ThumbnailCacheDir = defaultThumbnailCacheDir
+	}
 }
 
 func (chamberlainConfig *ChamberlainConfig) loadConfigFromFile() error {
@@ -190,6 +269,14 @@ func GetSystemConfig() *ChamberlainConfig {
 
 func GetBlogsConfig() (BlogWorkPath string, BlogRepos *[]*BlogRepository) {
 	return globalConfig.BlogWorkPath, globalConfig.BlogRepositories
+}
+
+func GetBookConfig() *BookConfig {
+	return globalConfig.BookConfig
+}
+
+func GetPhotoConfig() *PhotoConfig {
+	return globalConfig.PhotoConfig
 }
 
 func GetDbConnection() *gorm.DB {

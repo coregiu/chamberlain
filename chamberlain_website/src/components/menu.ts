@@ -2,7 +2,7 @@ import {token} from "./token";
 
 const UN_LOGIN_MENU = [
     {
-        "name": "博客",
+        "name": "书籍学习",
         "icon": "pi pi-book",
         "url": "-",
         "subMenu": [
@@ -18,6 +18,10 @@ const UN_LOGIN_MENU = [
             }
         ]
     }, {
+        "name": "照片浏览",
+        "icon": "pi pi-images",
+        "url": "/photos"
+    }, {
         "name": "登录",
         "icon": "pi pi-sign-in",
         "url": "/login"
@@ -25,7 +29,7 @@ const UN_LOGIN_MENU = [
 
 const USER_LOGIN_MENU = [
     {
-        "name": "博客",
+        "name": "书籍学习",
         "icon": "pi pi-book",
         "url": "-",
         "subMenu": [
@@ -40,6 +44,10 @@ const USER_LOGIN_MENU = [
                 "url": "/summary"
             }
         ]
+    }, {
+        "name": "照片浏览",
+        "icon": "pi pi-images",
+        "url": "/photos"
     }, {
         "name": "工作台",
         "icon": "pi pi-briefcase",
@@ -69,7 +77,7 @@ const USER_LOGIN_MENU = [
 
 const ADMIN_LOGIN_MENU = [
     {
-        "name": "博客",
+        "name": "书籍学习",
         "icon": "pi pi-book",
         "url": "-",
         "subMenu": [
@@ -84,6 +92,10 @@ const ADMIN_LOGIN_MENU = [
                 "url": "/summary"
             }
         ]
+    }, {
+        "name": "照片浏览",
+        "icon": "pi pi-images",
+        "url": "/photos"
     }, {
         "name": "工作台",
         "icon": "pi pi-briefcase",

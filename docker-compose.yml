@@ -20,6 +20,8 @@ services:
       - "8080:8080"
     volumes:
       - /home/coregiu/workspace/runtime/chamberlain/chamberlain.yml:/opt/chamberlain/chamberlain.yml
+      - /mnt/d/Books:/mnt/d/Books:ro
+      - /mnt/d/Photo:/mnt/d/Photo:ro
     networks:
       - regiu-network
     depends_on:
